@@ -1,31 +1,25 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://ai.google.dev/static/site-assets/images/share-ais-513315318.png" />
-</div>
+# CPTB website
 
-# CPTB Burundi website
+Official multilingual website for the Centre pour les Talents au Burundi. The site presents CPTB's programs, field stories, impact information and secure partnership proposal form.
 
-This contains everything you need to run your app locally.
+## Local development
 
-View your app in AI Studio: https://ai.studio/apps/f0613c17-4709-4eff-93ec-b3fc34a8eb6c
+1. Install Node.js 22 or later.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env.local` and add the browser-safe Supabase project URL and publishable key.
+4. Run `npm run dev`.
 
-## Run Locally
+## Verification
 
-**Prerequisites:**  Node.js
+- `npm run lint` validates TypeScript.
+- `npm run build` creates the production site in `dist/`.
 
+## Partnership proposals
 
-1. Install dependencies:
-   `npm install`
-2. Copy `.env.example` to `.env.local` and add the public Supabase project URL and publishable key.
-3. In Supabase, run `supabase/migrations/202608250001_create_join_applications.sql` from the SQL editor.
-4. Run the app:
-   `npm run dev`
+The public form inserts proposals into `public.join_applications`. Row Level Security permits anonymous inserts but prevents public reading, editing or deletion. Authorized staff review submissions through Supabase.
 
-## Join applications
+Only use the publishable Supabase key in `VITE_SUPABASE_PUBLISHABLE_KEY`. Never expose a secret or service-role key through a Vite variable.
 
-The public Join form inserts into `public.join_applications`. Row Level Security permits visitors to submit an application but does not permit them to read, edit, or delete application records. Review applications from the Supabase Table Editor until a dedicated staff dashboard is added.
+## Deployment
 
-Only use the browser-safe publishable key in `VITE_SUPABASE_PUBLISHABLE_KEY`. Never place a Supabase secret or service-role key in a Vite environment variable.
-
-## Application email notifications
-
-`supabase/functions/notify-join-application` receives authenticated database webhooks and sends a minimal notification through Resend. Configure `RESEND_API_KEY`, `JOIN_EMAIL_FROM`, `JOIN_EMAIL_TO`, and a long random `JOIN_WEBHOOK_SECRET` in Supabase Edge Function secrets. Configure the `join_applications` INSERT database webhook with the same secret in an `x-webhook-secret` header. Never store these values in the Vite environment.
+Pushes to `main` are built and deployed to LWS over FTPS by `.github/workflows/deploy-lws.yml`. Deployment credentials and Supabase configuration are stored in GitHub Actions secrets. The Apache configuration in `public/.htaccess` supports client-side routes while preserving LWS system paths.

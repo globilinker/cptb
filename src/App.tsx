@@ -56,23 +56,20 @@ import festivalPresenterImg from "./assets/images/media/festival-presenter.jpeg"
 import acrobatPerformanceImg from "./assets/images/media/acrobat-performance.jpeg";
 import traditionalDanceImg from "./assets/images/media/traditional-dance.jpeg";
 import communityCelebrationImg from "./assets/images/media/community-celebration.jpeg";
+import personalImg from "./assets/images/personal.jpeg";
+import whatsApp181201_4 from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.01 (4).jpeg";
+import whatsApp181202_1 from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.02 (1).jpeg";
+import whatsApp181202_3 from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.02 (3).jpeg";
+import whatsApp181238 from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.38.jpeg";
+import whatsApp181311 from "./assets/images/WhatsApp Image 2026-05-11 at 18.13.11.jpeg";
+import whatsApp181327 from "./assets/images/WhatsApp Image 2026-05-11 at 18.13.27.jpeg";
+import whatsApp181514 from "./assets/images/WhatsApp Image 2026-05-11 at 18.15.14.jpeg";
+import kumwanyaFcTeamActual from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.02.jpeg";
 
-// Import your custom-uploaded high-resolution pictures as public application paths
-const personalImg = "/src/assets/images/personal.jpeg";
-const whatsApp181201_4 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.12.01 (4).jpeg";
-const whatsApp181202_1 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.12.02 (1).jpeg";
-const whatsApp181202_3 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.12.02 (3).jpeg";
-const whatsApp181238 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.12.38.jpeg";
-const whatsApp181311 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.13.11.jpeg";
-const whatsApp181327 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.13.27.jpeg";
-const whatsApp181514 = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.15.14.jpeg";
-
-// Map previous asset identifiers to your high-resolution uploaded field photography
 const talentFestivalCeremony = whatsApp181238;
 const acrobaticsPyramid = whatsApp181327;
 const academySoccerBlue = whatsApp181202_1;
-const kumwanyaFcTeamActual = "/src/assets/images/WhatsApp Image 2026-05-11 at 18.12.02.jpeg";
-const kumwanyaFcTeam = kumwanyaFcTeamActual; // Real team photograph uploaded by the user
+const kumwanyaFcTeam = kumwanyaFcTeamActual;
 const academySoccerOrange = kumwanyaFcTeam;
 const traditionalDrumDance = whatsApp181514;
 const blueSoccerGroup = whatsApp181202_3;

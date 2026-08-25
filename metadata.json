@@ -1,6 +1,0 @@
-{
-  "name": "CPTB - Centre pour les Talents au Burundi",
-  "description": "Developer platform for young talents in Burundi focusing on education, technical innovation, entrepreneurship, arts, and sports.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
