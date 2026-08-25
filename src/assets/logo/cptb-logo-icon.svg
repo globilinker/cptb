@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 450" fill="none">
+  <defs>
+    <!-- Burundi Flag Crimson Red Gradient -->
+    <linearGradient id="cptbRed" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff2c4b" />
+      <stop offset="100%" stop-color="#bd081c" />
+    </linearGradient>
+
+    <!-- Burundi Flag Forest Green Gradient -->
+    <linearGradient id="cptbGreen" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#05dd3f" />
+      <stop offset="100%" stop-color="#01801f" />
+    </linearGradient>
+
+    <!-- Gray shading for ribbon interior -->
+    <linearGradient id="cptbShadow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e2e8f0" />
+      <stop offset="100%" stop-color="#cbd5e1" />
+    </linearGradient>
+
+    <!-- Shading for curl ribbon face -->
+    <linearGradient id="cptbCurlLeft" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+    
+    <linearGradient id="cptbCurlRight" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="60%" stop-color="#f8fafc" />
+      <stop offset="100%" stop-color="#e2e8f0" />
+    </linearGradient>
+
+    <!-- Inner shield white to off-white shading -->
+    <linearGradient id="cptbShield" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#f1f5f9" />
+    </linearGradient>
+  </defs>
+
+  <!-- 1. GREEN ROUNDED SHIELD / BASE HEXAGON -->
+  <path
+    d="M 175,70 C 110,70 45,150 45,245 C 45,340 135,420 250,420 C 365,420 455,340 455,245 C 455,150 390,70 325,70 Z"
+    fill="url(#cptbGreen)"
+  />
+
+  <!-- 2. INNER WHITE SHIELD -->
+  <path
+    d="M 115,225 C 115,140 170,140 250,140 C 330,140 385,140 385,225 C 385,310 320,380 250,380 C 180,380 115,310 115,225 Z"
+    fill="url(#cptbShield)"
+  />
+
+  <!-- 3. RED ASCENT ARROW -->
+  <path
+    d="M 250,10 L 132,125 C 132,125 185,130 205,125 L 180,245 C 180,245 220,255 250,250 C 280,255 320,245 320,245 L 295,125 C 315,130 368,125 368,125 Z"
+    fill="url(#cptbRed)"
+  />
+
+  <!-- 4. RIBBON FOLDS (White curled collar) -->
+  <!-- Left Fold Side shadow background -->
+  <path
+    d="M 175,70 C 120,70 110,240 210,230 C 210,230 140,150 175,70 Z"
+    fill="url(#cptbShadow)"
+    opacity="0.8"
+  />
+  <!-- Left Fold White Paper face -->
+  <path
+    d="M 175,70 C 120,70 100,160 115,240 C 130,320 215,350 215,350 C 215,350 170,250 175,70 Z"
+    fill="url(#cptbCurlLeft)"
+  />
+
+  <!-- Right Fold Side shadow background -->
+  <path
+    d="M 325,70 C 380,70 390,240 290,230 C 290,230 360,150 325,70 Z"
+    fill="url(#cptbShadow)"
+    opacity="0.8"
+  />
+  <!-- Right Fold White Paper face -->
+  <path
+    d="M 325,70 C 380,70 400,160 385,240 C 370,320 285,350 285,350 C 285,350 330,250 325,70 Z"
+    fill="url(#cptbCurlRight)"
+  />
+
+  <!-- 5. SIX-POINTED STAR (Burundi emblem) -->
+  <polygon
+    points="250,230 258,245 275,245 262,256 268,272 250,262 232,272 238,256 225,245 242,245"
+    fill="#f8fafc"
+    stroke="#01801f"
+    stroke-width="2.5"
+    stroke-linejoin="round"
+  />
+</svg>
