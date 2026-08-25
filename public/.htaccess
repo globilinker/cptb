@@ -1,0 +1,10 @@
+Options -MultiViews
+RewriteEngine On
+
+# Keep real files and directories accessible.
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Send client-side routes such as /join to the Vite application.
+RewriteRule ^ index.html [L]
