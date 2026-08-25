@@ -1,6 +1,10 @@
 Options -MultiViews
 RewriteEngine On
 
+# Let LWS browser verification and certificate validation bypass the SPA router.
+RewriteRule ^[.]within[.]website/ - [L]
+RewriteRule ^[.]well-known/ - [L]
+
 # Keep real files and directories accessible.
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
