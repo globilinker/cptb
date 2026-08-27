@@ -7,10 +7,7 @@ import {
   ArticleItem
 } from "./translations";
 import { 
-  Paintbrush, 
-  GraduationCap, 
   Briefcase, 
-  Cpu, 
   Trophy, 
   Sparkles, 
   Globe, 
@@ -42,7 +39,10 @@ import {
   Youtube,
   Send,
   ShieldCheck,
-  UserRoundPlus
+  UserRoundPlus,
+  Compass,
+  BookOpen,
+  Rocket
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { CPTBLogo } from "./components/CPTBLogo";
@@ -65,6 +65,10 @@ import whatsApp181311 from "./assets/images/WhatsApp Image 2026-05-11 at 18.13.1
 import whatsApp181327 from "./assets/images/WhatsApp Image 2026-05-11 at 18.13.27.jpeg";
 import whatsApp181514 from "./assets/images/WhatsApp Image 2026-05-11 at 18.15.14.jpeg";
 import kumwanyaFcTeamActual from "./assets/images/WhatsApp Image 2026-05-11 at 18.12.02.jpeg";
+import globilinkerLogo from "./assets/partners/globilinker-logo.jpeg";
+import ealcLogo from "./assets/partners/ealc.jpeg";
+import kodLogo from "./assets/partners/kod.jpeg";
+import bicLogo from "./assets/partners/bic.png";
 
 const talentFestivalCeremony = whatsApp181238;
 const acrobaticsPyramid = whatsApp181327;
@@ -73,12 +77,22 @@ const kumwanyaFcTeam = kumwanyaFcTeamActual;
 const academySoccerOrange = kumwanyaFcTeam;
 const traditionalDrumDance = whatsApp181514;
 const blueSoccerGroup = whatsApp181202_3;
+const LANGUAGE_STORAGE_KEY = "cptb-language";
+
+const getSavedLanguage = (): Language => {
+  try {
+    const savedLanguage = window.localStorage.getItem(LANGUAGE_STORAGE_KEY);
+    return savedLanguage === "fr" || savedLanguage === "en" || savedLanguage === "ru" ? savedLanguage : "fr";
+  } catch {
+    return "fr";
+  }
+};
 
 export interface MediaItem {
   id: number;
   url: string;
   fallbackUrl: string;
-  category: "festival" | "soccer" | "acrobatics";
+  category: "festival" | "dance" | "soccer" | "acrobatics";
   translations: {
     en: { title: string; desc: string };
     fr: { title: string; desc: string };
@@ -202,6 +216,14 @@ const mediaAssets: Record<string, string> = {
 
 const mediaPath = (file: string) => mediaAssets[file];
 
+const heroTalentImages = [
+  mediaPath("traditional-dance.jpeg"),
+  mediaPath("acrobat-performance.jpeg"),
+  mediaPath("football-sprint.jpeg"),
+  mediaPath("football-team.jpeg"),
+  mediaPath("football-drill.jpeg")
+];
+
 const curatedMediaItems: MediaItem[] = [
   { id: 1, url: mediaPath("football-sprint.jpeg"), fallbackUrl: whatsApp181201_4, category: "soccer", translations: {
     fr: { title: "Vitesse, Coordination et Confiance", desc: "De jeunes joueurs de l'académie franchissent ensemble un parcours d'accélération sur le terrain rouge. L'exercice travaille la réaction, l'équilibre et la maîtrise du corps dès les premières années de formation." },
@@ -218,9 +240,9 @@ const curatedMediaItems: MediaItem[] = [
     en: { title: "Learning to Decide Under Pressure", desc: "Two young players contest the ball during a close-control technical drill. The situation teaches them to scan quickly, protect possession, and choose their next action with confidence." },
     ru: { title: "Учимся Принимать Решения под Давлением", desc: "Два юных игрока борются за мяч во время технического упражнения на ограниченном пространстве. Такая ситуация учит быстро оценивать поле, сохранять мяч и уверенно выбирать следующее действие." }
   }},
-  { id: 4, url: mediaPath("dance-award.jpeg"), fallbackUrl: talentFestivalCeremony, category: "festival", translations: {
-    fr: { title: "La Danse Traditionnelle Mise à l'Honneur", desc: "Les lauréats de la danse traditionnelle reçoivent leur distinction sur la scène du Burundi Talent Festival. La cérémonie relie la reconnaissance publique à un engagement d'accompagnement au-delà de l'événement." },
-    en: { title: "Traditional Dance Takes the Spotlight", desc: "Traditional-dance laureates receive their distinction on the Burundi Talent Festival stage. The ceremony connects public recognition with a commitment to support their development beyond the event." },
+  { id: 4, url: mediaPath("traditional-dance.jpeg"), fallbackUrl: traditionalDrumDance, category: "dance", translations: {
+    fr: { title: "La Danse Traditionnelle Mise à l'Honneur", desc: "Nos danseurs en costumes traditionnels donnent vie aux rythmes, aux gestes et au patrimoine culturel du Burundi sur la scène du Burundi Talent Festival." },
+    en: { title: "Traditional Dance Takes the Spotlight", desc: "Our dancers in traditional costumes bring Burundi’s rhythms, movement, and cultural heritage to life on the Burundi Talent Festival stage." },
     ru: { title: "Традиционный Танец в Центре Внимания", desc: "Победители в категории традиционного танца получают награду на сцене Burundi Talent Festival. Церемония соединяет общественное признание с дальнейшей поддержкой их развития после события." }
   }},
   { id: 5, url: mediaPath("miss-burundi.jpeg"), fallbackUrl: personalImg, category: "festival", translations: {
@@ -238,9 +260,9 @@ const curatedMediaItems: MediaItem[] = [
     en: { title: "Control, Balance and Courage", desc: "An acrobat maintains his balance during a spectacular stage sequence. The performance reveals the precision, emotional control, and many hours of rehearsal behind every movement." },
     ru: { title: "Мастерство, Равновесие и Смелость", desc: "Акробат сохраняет равновесие во время зрелищного сценического номера. Выступление демонстрирует точность, эмоциональный контроль и многие часы репетиций, стоящие за каждым движением." }
   }},
-  { id: 8, url: mediaPath("traditional-dance.jpeg"), fallbackUrl: traditionalDrumDance, category: "festival", translations: {
-    fr: { title: "Le Patrimoine en Mouvement", desc: "Des danseurs en costumes végétaux interprètent une chorégraphie traditionnelle avec énergie. Leur prestation transmet les récits, les rythmes et les gestes culturels à une nouvelle génération." },
-    en: { title: "Heritage in Motion", desc: "Dancers in natural-fiber costumes perform a traditional choreography with energy. Their performance carries cultural stories, rhythms, and gestures forward to a new generation." },
+  { id: 8, url: mediaPath("dance-award.jpeg"), fallbackUrl: talentFestivalCeremony, category: "dance", translations: {
+    fr: { title: "Des Danseurs Reconnus et Accompagnés", desc: "Les lauréats de la catégorie danses traditionnelles reçoivent leur distinction et l’engagement du CPTB à les accompagner dans leurs activités tout au long de l’année." },
+    en: { title: "Dancers Recognized and Supported", desc: "Traditional-dance laureates receive their distinction and CPTB’s commitment to support their activities throughout the year." },
     ru: { title: "Наследие в Движении", desc: "Танцоры в костюмах из природных материалов энергично исполняют традиционную хореографию. Их выступление передаёт культурные истории, ритмы и движения новому поколению." }
   }},
   { id: 9, url: mediaPath("community-celebration.jpeg"), fallbackUrl: whatsApp181514, category: "festival", translations: {
@@ -372,13 +394,13 @@ const legalDocumentsContent = {
     },
     sections: {
       fr: [
-        { label: "1. Éditeur du Site", content: "Centre de Perfectionnement Technique de Bujumbura (C.P.T.B. Burundi). Association positive à but non-lucratif vouée à la formation, au sport et à la promotion de la jeunesse burundaise. Adresse : Colline CPTB, Bujumbura, Burundi." },
+        { label: "1. Éditeur du Site", content: "Centre de Promotion des Talents du Burundi (CPTB), NIF 4002959502, RC 0065476/25. Siège social : Excellence House, 3e étage, bureau 3.03, Bujumbura, Burundi. Représentant légal : NIMUBONA Emmanuel, Coordinateur." },
         { label: "2. Direction de Publication", content: "La gestion éditoriale ainsi que la direction de la publication sont prises en charge directement par le bureau administratif et l'équipe de direction de l'Académie C.P.T.B. Burundi." },
         { label: "3. Hébergement du Site", content: "La plateforme informatique est hébergée sur l'infrastructure Cloud Run en Europe via les serveurs sécurisés de Google." },
         { label: "4. Propriété Intellectuelle", content: "L'ensemble du contenu (textes, vidéos récapitulatives de compétitions, logos officiels, et photographies d'époque ou d'équipe comme le cliché de Kumwanya FC) est la propriété exclusive du C.P.T.B. Burundi ou de ses concédants de licence. Toute reproduction ou distribution sans avis formel et écrit préalable de l'association est strictement interdite." }
       ],
       en: [
-        { label: "1. Publisher of the Site", content: "Centre de Perfectionnement Technique de Bujumbura (C.P.T.B. Burundi). A positive non-profit grassroots association dedicated to training, community athletic leagues, and nurturing talent among youth. Address: CPTB Hill, Bujumbura, Burundi." },
+        { label: "1. Publisher of the Site", content: "Centre de Promotion des Talents du Burundi (CPTB), NIF 4002959502, RC 0065476/25. Registered office: Excellence House, 3rd floor, office 3.03, Bujumbura, Burundi. Legal representative: NIMUBONA Emmanuel, Coordinator." },
         { label: "2. Director of Publication", content: "Webmaster activities and general publication control are managed by the executive administrative board of the C.P.T.B. Burundi Academy." },
         { label: "3. Hosting Service", content: "The service is hosted via Cloud Run container architecture in Europe running on secure Google Cloud servers." },
         { label: "4. Intellectual Property", content: "All text elements, video timelines, official vector illustrations, and team photographs (including the official team composition of Kumwanya FC) represent the design property of C.P.T.B. Burundi. Unauthorized mirroring or redistribution is explicitly prohibited." }
@@ -403,21 +425,21 @@ const legalDocumentsContent = {
         { label: "2. Données Collectées", content: "Nous traitons les informations fournies volontairement dans les formulaires de contact et de candidature : nom, coordonnées, localité, tranche d'âge, type de candidature, domaine d'intérêt et message de motivation. Elles servent uniquement à répondre aux demandes et à examiner les candidatures." },
         { label: "3. Hébergement & Confidentialité", content: "Les candidatures sont hébergées par notre prestataire technique Supabase avec des règles d'accès limitant leur consultation à l'équipe autorisée du C.P.T.B. Burundi. Nous ne vendons ni ne louons ces informations à des annonceurs ou à des tiers commerciaux." },
         { label: "4. Utilisation des Témoins (Cookies)", content: "Notre portail n'utilise pas d'outils analytiques externes intrusifs ou de scripts tiers publicitaires. Les cookies présents sont purement fonctionnels, servant à retenir la langue d'affichage préférentielle (ex. Français, Anglais, Russe) pour une navigation fluide." },
-        { label: "5. Droits de Rectification & Retrait", content: "Pour toute question concernant notre politique de protection, ou si vous souhaitez l'effacement immédiat des formulaires de communication de nos bases de données, veuillez envoyer votre message à notre adresse dédiée : cptbburundi@gmail.com." }
+        { label: "5. Droits de Rectification & Retrait", content: "Pour toute question concernant notre politique de protection, ou si vous souhaitez l'effacement immédiat des formulaires de communication de nos bases de données, veuillez écrire à cptb@gmail.com." }
       ],
       en: [
         { label: "1. Commitment to Privacy", content: "Protecting your configuration details is our top directive. This website acts in an informational capacity and does not track you to surf." },
         { label: "2. Data We Collect", content: "We process information voluntarily provided through our contact and application forms: name, contact details, location, age group, application type, area of interest, and motivation. We use it only to respond to enquiries and review applications." },
         { label: "3. Hosting & Confidentiality", content: "Applications are hosted by our technical provider Supabase with access rules that restrict viewing to authorized C.P.T.B. Burundi staff. We do not sell or rent this information to advertisers or commercial third parties." },
         { label: "4. Usage of Cookies", content: "Our site avoids invasive marketing trackers. Cookies are deployed strictly as non-persistent utilities to remember your language selector layout (e.g. English, French, Russian) during your visit." },
-        { label: "5. Removal & Management Rights", content: "Users hold complete control over their messaging history. If you wish to inspect or requests immediate destruction of inbox correspondence logs, write us freely to cptbburundi@gmail.com." }
+        { label: "5. Removal & Management Rights", content: "Users hold complete control over their messaging history. To inspect or request deletion of correspondence records, write to cptb@gmail.com." }
       ],
       ru: [
         { label: "1. Уважение к частной жизни", content: "Защита конфиденциальной информации — наш высший приоритет. Данная веб-платформа носит чисто ознакомительный характер." },
         { label: "2. Собираемая информация", content: "Мы обрабатываем данные, добровольно указанные в формах связи и заявки: имя, контакты, местоположение, возрастную группу, тип заявки, сферу интересов и мотивацию. Они используются только для ответа и рассмотрения заявки." },
         { label: "3. Хранение и конфиденциальность", content: "Заявки хранятся у нашего технического провайдера Supabase. Правила доступа разрешают просмотр только уполномоченным сотрудникам C.P.T.B. Burundi. Мы не продаем и не сдаем эти данные рекламным или коммерческим организациям." },
         { label: "4. Использование файлов Cookies", content: "Мы не внедряем рекламные или аналитические скрипты. Файлы cookies используются исключительно для запоминания выбранного языка (французского, английского или русского)." },
-        { label: "5. Права на удаление данных", content: "Вы имеете полное право запросить удаление переписки из наших почтовых ящиков, написав на контактный адрес электронной почты: cptbburundi@gmail.com." }
+        { label: "5. Права на удаление данных", content: "Вы можете запросить удаление переписки, написав по официальному адресу: cptb@gmail.com." }
       ]
     }
   }
@@ -450,7 +472,7 @@ function AnimatedNumber({ value, suffix = "" }: { value: number; suffix?: string
 export default function App() {
   const isJoinPage = window.location.pathname.replace(/\/+$/, "") === "/join";
   // Local state managers
-  const [lang, setLang] = useState<Language>("fr");
+  const [lang, setLang] = useState<Language>(getSavedLanguage);
   const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const languageOptions = useMemo(() => [
     { key: "fr" as Language, name: "Français", label: "FR", flag: "🇫🇷" },
@@ -458,13 +480,22 @@ export default function App() {
     { key: "ru" as Language, name: "Русский", label: "RU", flag: "🇷🇺" }
   ], []);
 
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(LANGUAGE_STORAGE_KEY, lang);
+    } catch {
+      // The selected language still works for this session when storage is unavailable.
+    }
+    document.documentElement.lang = lang;
+  }, [lang]);
+
   const [activeTab, setActiveTab] = useState<"stats" | "projection">("stats");
   const [selectedArticle, setSelectedArticle] = useState<ArticleItem | null>(null);
   const [articlePage, setArticlePage] = useState(0);
   const [articlesPaused, setArticlesPaused] = useState(false);
   const [eventFilter, setEventFilter] = useState<string>("all");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeMediaFilter, setActiveMediaFilter] = useState<"all" | "festival" | "soccer" | "acrobatics">("all");
+  const [activeMediaFilter, setActiveMediaFilter] = useState<"all" | "festival" | "dance" | "soccer" | "acrobatics">("all");
   const [lightboxImage, setLightboxImage] = useState<MediaItem | null>(null);
   const [galleryCycle, setGalleryCycle] = useState(0);
   const [galleryPaused, setGalleryPaused] = useState(false);
@@ -599,25 +630,79 @@ export default function App() {
   })[lang], [lang]);
 
   const partnershipStory = {
-    fr: { label: "Pourquoi devenir partenaire ?", headline: "Votre soutien met le talent en mouvement.", steps: ["Repérer", "Former", "Propulser"], domains: ["Sport", "Culture", "Éducation", "Innovation"], impact: "Un partenariat. Des trajectoires transformées." },
-    en: { label: "Why partner with us?", headline: "Your support puts talent in motion.", steps: ["Discover", "Develop", "Elevate"], domains: ["Sport", "Culture", "Education", "Innovation"], impact: "One partnership. Lives transformed." },
-    ru: { label: "Почему стоит стать партнером?", headline: "Ваша поддержка раскрывает таланты.", steps: ["Найти", "Развить", "Продвинуть"], domains: ["Спорт", "Культура", "Образование", "Инновации"], impact: "Одно партнерство. Новые возможности." }
+    fr: { label: "Partenariat avec le CPTB", headline: "Aidez cinq académies actives à poursuivre leur mission.", steps: ["Équiper", "Former", "Pérenniser"], domains: ["4 académies de football", "1 académie de basketball", "10 entraîneurs", "216 jeunes accompagnés"], impact: "Équipement, formation, logistique ou infrastructures : construisons un partenariat mesurable." },
+    en: { label: "Partner with CPTB", headline: "Help five active academies continue their mission.", steps: ["Equip", "Train", "Sustain"], domains: ["4 football academies", "1 basketball academy", "10 coaches", "216 youth supported"], impact: "Equipment, training, logistics or facilities: let’s build a measurable partnership." },
+    ru: { label: "Партнерство с CPTB", headline: "Помогите пяти действующим академиям продолжить свою миссию.", steps: ["Оснастить", "Обучить", "Укрепить"], domains: ["4 футбольные академии", "1 баскетбольная академия", "10 тренеров", "216 молодых участников"], impact: "Оборудование, обучение, логистика или инфраструктура: создадим измеримое партнерство." }
+  }[lang];
+
+  const officialPartners = [
+    { name: "GlobiLinker", logo: globilinkerLogo, href: "https://globilinker.cptb.bi/" },
+    { name: "EALC", fullName: "East African Language Center · EALC International", logo: ealcLogo, href: "https://ealc.cptb.bi/" },
+    { name: "KOD", fullName: "The Key of Development Universe · Building Tomorrow Through Innovation", logo: kodLogo },
+    { name: "BIC", fullName: "Business Insurance & Reinsurance Company", logo: bicLogo, href: "https://www.bic.bi/", logoOnlyLink: true }
+  ];
+
+  const partnersHeading = lang === "fr" ? "Nos partenaires" : lang === "ru" ? "Наши партнёры" : "Our Partners";
+
+  const talentJourney = {
+    fr: {
+      eyebrow: "Le parcours CPTB",
+      title: "Du potentiel brut à une voie d’avenir.",
+      description: "Nous ne nous contentons pas d’identifier un talent. Chaque jeune avance dans un parcours humain qui relie encadrement, pratique, visibilité et opportunités.",
+      cta: "Commencer le parcours",
+      note: "Un accompagnement adapté au rythme et au domaine de chaque jeune.",
+      steps: [
+        { number: "01", title: "Découvrir", text: "Identifier les aptitudes, les passions et les ambitions grâce à l’écoute et à la mise en situation." },
+        { number: "02", title: "Connecter", text: "Mettre chaque jeune en relation avec des encadreurs, des coachs et une communauté qui croit en son potentiel." },
+        { number: "03", title: "Développer", text: "Renforcer les compétences par la pratique, les ateliers, les projets et un accompagnement régulier." },
+        { number: "04", title: "Propulser", text: "Créer des scènes, des compétitions, des collaborations et des passerelles vers des opportunités durables." }
+      ]
+    },
+    en: {
+      eyebrow: "The CPTB journey",
+      title: "From raw potential to a real pathway.",
+      description: "We do more than identify talent. Every young person follows a human-centered journey connecting guidance, practice, visibility, and opportunity.",
+      cta: "Start the journey",
+      note: "Support shaped around each young person’s pace and field.",
+      steps: [
+        { number: "01", title: "Discover", text: "Identify strengths, passions, and ambitions through listening, observation, and practical activities." },
+        { number: "02", title: "Connect", text: "Match each young person with mentors, coaches, and a community that believes in their potential." },
+        { number: "03", title: "Develop", text: "Build skills through practice, workshops, projects, and consistent personal guidance." },
+        { number: "04", title: "Elevate", text: "Create showcases, competitions, collaborations, and pathways to lasting opportunities." }
+      ]
+    },
+    ru: {
+      eyebrow: "Путь CPTB",
+      title: "От природного потенциала к реальным возможностям.",
+      description: "Мы не просто выявляем талант. Каждый молодой человек проходит путь, объединяющий наставничество, практику, признание и новые возможности.",
+      cta: "Начать путь",
+      note: "Поддержка с учетом темпа и направления каждого участника.",
+      steps: [
+        { number: "01", title: "Раскрыть", text: "Определить способности, интересы и стремления через общение, наблюдение и практику." },
+        { number: "02", title: "Объединить", text: "Связать участника с наставниками, тренерами и сообществом, которое верит в его потенциал." },
+        { number: "03", title: "Развить", text: "Укреплять навыки через практику, мастер-классы, проекты и регулярное сопровождение." },
+        { number: "04", title: "Продвинуть", text: "Создавать площадки, конкурсы, сотрудничество и пути к долгосрочным возможностям." }
+      ]
+    }
   }[lang];
 
   const getExpandedMediaDescription = (item: MediaItem) => {
     const context = {
       fr: {
         festival: "Ce moment témoigne de la manière dont le CPTB crée des scènes où les jeunes peuvent être vus, encouragés et reconnus pour leur travail.",
+        dance: "Cette image présente des talents de la danse traditionnelle et leur parcours artistique au sein du CPTB.",
         soccer: "Au-delà de l'entraînement physique, cette activité développe la discipline, la confiance, la communication et le sens des responsabilités collectives.",
         acrobatics: "Chaque mouvement repose sur la confiance, la concentration et de longues heures de préparation collective accompagnée par nos encadreurs."
       },
       en: {
         festival: "This moment reflects how CPTB creates stages where young people can be seen, encouraged, and recognized for the work behind their talent.",
+        dance: "This image presents traditional-dance talent and their artistic development through CPTB.",
         soccer: "Beyond physical training, this activity develops discipline, confidence, communication, and responsibility toward the whole team.",
         acrobatics: "Every movement depends on trust, concentration, and many hours of collective preparation supported by our mentors."
       },
       ru: {
         festival: "Этот момент показывает, как CPTB создаёт площадки, где молодые люди могут раскрыться, получить поддержку и признание своего труда.",
+        dance: "На этой фотографии представлены исполнители традиционного танца и их творческий путь в CPTB.",
         soccer: "Помимо физической подготовки, эти занятия развивают дисциплину, уверенность, общение и ответственность перед командой.",
         acrobatics: "Каждое движение требует доверия, концентрации и многих часов совместной подготовки под руководством наставников."
       }
@@ -720,18 +805,18 @@ export default function App() {
 
   // Project growth coordinates for simple beautiful dynamic svg rendering
   const growthProjections = useMemo(() => [
-    { year: "2026", projection: 400, label: activeTranslations.dashboard.projections.p2026 },
-    { year: "2028", projection: 2500, label: activeTranslations.dashboard.projections.p2028 },
-    { year: "2030", projection: 8000, label: activeTranslations.dashboard.projections.p2030 },
-    { year: "2032", projection: 16000, label: activeTranslations.dashboard.projections.p2032 },
-    { year: "2034", projection: 25000, label: activeTranslations.dashboard.projections.p2034 }
+    { year: "01", projection: 36, label: activeTranslations.dashboard.projections.p2026 },
+    { year: "02", projection: 98, label: activeTranslations.dashboard.projections.p2028 },
+    { year: "03", projection: 178, label: activeTranslations.dashboard.projections.p2030 },
+    { year: "04", projection: 216, label: activeTranslations.dashboard.projections.p2032 },
+    { year: "05", projection: 265, label: activeTranslations.dashboard.projections.p2034 }
   ], [activeTranslations]);
 
   // Dynamically computed statistic cards with metadata & translations
   const statsCards = useMemo(() => [
     {
       id: "youth",
-      value: "400+",
+      value: "216",
       label: activeTranslations.dashboard.currentYouth,
       desc: activeTranslations.dashboard.currentYouthDesc,
       icon: Users,
@@ -740,7 +825,7 @@ export default function App() {
     },
     {
       id: "target",
-      value: "25,000",
+      value: "98",
       label: activeTranslations.dashboard.targetInTenYears,
       desc: activeTranslations.dashboard.targetInTenYearsDesc,
       icon: Target,
@@ -749,7 +834,7 @@ export default function App() {
     },
     {
       id: "success",
-      value: "92%",
+      value: "5",
       label: activeTranslations.dashboard.successRate,
       desc: activeTranslations.dashboard.successRateDesc,
       icon: Award,
@@ -758,7 +843,7 @@ export default function App() {
     },
     {
       id: "partnerships",
-      value: "3+",
+      value: "1",
       label: activeTranslations.dashboard.partnershipsActive,
       desc: activeTranslations.dashboard.partnershipsActiveDesc,
       icon: Building,
@@ -767,7 +852,7 @@ export default function App() {
     },
     {
       id: "programs",
-      value: "16+",
+      value: "2",
       label: activeTranslations.dashboard.programsOffered,
       desc: activeTranslations.dashboard.programsOfferedDesc,
       icon: FileText,
@@ -776,7 +861,7 @@ export default function App() {
     },
   ], [activeTranslations]);
 
-  const maxProjectionValue = 25000;
+  const maxProjectionValue = 265;
 
   // Filter dynamic events list
   const filteredEvents = useMemo(() => {
@@ -839,10 +924,10 @@ export default function App() {
         <div className="mx-auto flex w-full items-center justify-between px-4 py-3 sm:px-6 lg:px-10 xl:px-14">
           
           {/* Logo & Brand title */}
-          <a href="/" className="flex items-center gap-3 group focus:outline-none">
-            <CPTBLogo className="h-14 w-auto max-w-[180px] transition-transform group-hover:scale-105" iconOnly={true} />
+          <a href="/" className="flex min-w-0 items-center gap-2.5 group focus:outline-none sm:gap-3">
+            <CPTBLogo className="h-12 w-auto max-w-[52px] shrink-0 transition-transform group-hover:scale-105 sm:h-14 sm:max-w-[180px]" iconOnly={true} />
             <div>
-              <span className="block font-display text-lg font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors">
+              <span className="block font-display text-base font-extrabold tracking-tight text-slate-900 group-hover:text-emerald-700 transition-colors sm:text-lg">
                 {activeTranslations.navigation.brand}
               </span>
               <span className="block text-[10px] font-mono tracking-widest text-[#ce2029] uppercase font-bold">
@@ -859,6 +944,9 @@ export default function App() {
             <a href="/#domains" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-emerald-700">
               {activeTranslations.navigation.domains}
             </a>
+            <a href="/#partners" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-emerald-700">
+              {lang === "fr" ? "Partenaires" : lang === "ru" ? "Партнёры" : "Partners"}
+            </a>
             <a href="/#articles" className="rounded-lg px-3 py-2 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-50 hover:text-emerald-700">
               {activeTranslations.navigation.articles}
             </a>
@@ -874,16 +962,16 @@ export default function App() {
           </nav>
 
           {/* Language Selector Dropdown */}
-          <div className="relative flex items-center gap-2">
+          <div className="relative flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div className="relative">
               <button
                 onClick={() => setLangDropdownOpen(!langDropdownOpen)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 duration-150"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 shadow-sm transition-all hover:bg-slate-50 hover:border-slate-300 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 active:scale-95 duration-150 sm:gap-2 sm:px-3"
                 aria-haspopup="true"
                 aria-expanded={langDropdownOpen}
                 id="language-dropdown-btn"
               >
-                <span className="text-sm select-none leading-none">
+                <span className="hidden text-sm select-none leading-none sm:inline">
                   {languageOptions.find((o) => o.key === lang)?.flag}
                 </span>
                 <span className="uppercase tracking-wider font-bold">
@@ -987,6 +1075,13 @@ export default function App() {
               >
                 {activeTranslations.navigation.domains}
               </a>
+              <a
+                href="/#partners"
+                onClick={() => setMobileMenuOpen(false)}
+                className="rounded-lg bg-slate-50 p-3 text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 transition-colors"
+              >
+                {lang === "fr" ? "Partenaires" : lang === "ru" ? "Партнёры" : "Partners"}
+              </a>
               <a 
                 href="/#articles" 
                 onClick={() => setMobileMenuOpen(false)}
@@ -1030,6 +1125,33 @@ export default function App() {
 
       {/* 2. HERO SECTION */}
       <section id="home" className="hero-section relative overflow-hidden bg-[#0d2f22] py-16 text-white lg:py-24">
+        <div className="hero-media-wall" aria-label="CPTB youth talent in action">
+          <figure className="hero-media-wall__panel hero-media-wall__panel--lead">
+            <AnimatePresence mode="wait">
+              <motion.img key={`hero-lead-${heroImageCycle}`} src={heroTalentImages[heroImageCycle % heroTalentImages.length]} alt="Young CPTB dancers, acrobats and football players developing their talent" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1.025 }} exit={{ opacity: 0 }} transition={{ duration: 1.1 }} />
+            </AnimatePresence>
+          </figure>
+          <figure className="hero-media-wall__panel hero-media-wall__panel--sport">
+            <AnimatePresence mode="wait">
+              <motion.img key={`hero-sport-wall-${heroImageCycle}`} src={heroTalentImages[(heroImageCycle + 2) % heroTalentImages.length]} alt="CPTB youth sport development" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1.025 }} exit={{ opacity: 0 }} transition={{ duration: .85, delay: .08 }} />
+            </AnimatePresence>
+          </figure>
+          <figure className="hero-media-wall__panel hero-media-wall__panel--award">
+            <AnimatePresence mode="wait">
+              <motion.img key={`hero-award-${heroImageCycle}`} src={heroTalentImages[(heroImageCycle + 1) % heroTalentImages.length]} alt="Young CPTB dancers and acrobats performing" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1.025 }} exit={{ opacity: 0 }} transition={{ duration: .9, delay: .16 }} />
+            </AnimatePresence>
+          </figure>
+          <figure className="hero-media-wall__panel hero-media-wall__panel--mentor">
+            <AnimatePresence mode="wait">
+              <motion.img key={`hero-mentor-${heroImageCycle}`} src={heroTalentImages[(heroImageCycle + 3) % heroTalentImages.length]} alt="CPTB football players training together" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1.025 }} exit={{ opacity: 0 }} transition={{ duration: .95, delay: .24 }} />
+            </AnimatePresence>
+          </figure>
+          <figure className="hero-media-wall__panel hero-media-wall__panel--community">
+            <AnimatePresence mode="wait">
+              <motion.img key={`hero-community-${heroImageCycle}`} src={heroTalentImages[(heroImageCycle + 4) % heroTalentImages.length]} alt="CPTB dancers, acrobats and football players in action" initial={{ opacity: 0, scale: 1.08 }} animate={{ opacity: 1, scale: 1.025 }} exit={{ opacity: 0 }} transition={{ duration: 1, delay: .32 }} />
+            </AnimatePresence>
+          </figure>
+        </div>
         
         {/* Abstract background blobs for premium aesthetic */}
         <div className="hero-grid absolute inset-0 opacity-25" />
@@ -1040,7 +1162,7 @@ export default function App() {
           <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
             
             {/* Left Column Text Content */}
-            <div className="hero-copy lg:col-span-6">
+            <div className="hero-copy lg:col-span-12">
               {/* Burundi Country Badge indicator */}
               <div className="inline-flex items-center gap-2.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-[11px] font-semibold text-emerald-100 backdrop-blur-sm">
                 <span className="flex h-2 w-2 rounded-full bg-[#f2c96d]" />
@@ -1056,35 +1178,18 @@ export default function App() {
                 {activeTranslations.hero.subtitle}
               </p>
 
-              {/* Dynamic CTA triggers */}
-              <div className="mt-8 flex flex-col sm:flex-row gap-4">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center rounded-full bg-[#e14b43] px-7 py-3.5 text-sm font-bold text-white shadow-xl shadow-black/20 transition-all hover:bg-[#f05a52] hover:-translate-y-0.5 active:translate-y-0"
-                >
-                  {activeTranslations.hero.cta}
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </a>
-                <a
-                  href="#about"
-                  className="inline-flex items-center justify-center rounded-full border border-white/20 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-sm transition-all hover:bg-white hover:text-[#123d2b]"
-                >
-                  {activeTranslations.navigation.about}
-                </a>
-              </div>
-
               {/* Dynamic trust indicators with real statistics summaries */}
-              <div className="mt-12 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
+              <div className="hero-stats mt-12 grid grid-cols-2 gap-6 border-t border-white/15 pt-8 sm:grid-cols-3">
                 <div>
-                  <span className="block font-display text-3xl font-extrabold text-white"><AnimatedNumber value={400} suffix="+" /></span>
+                  <span className="block font-display text-3xl font-extrabold text-white"><AnimatedNumber value={216} /></span>
                   <span className="mt-1 block text-[10px] font-semibold text-emerald-100/60 uppercase tracking-[0.16em]">{activeTranslations.dashboard.currentYouth}</span>
                 </div>
                 <div>
-                  <span className="block font-display text-3xl font-extrabold text-[#f2c96d]"><AnimatedNumber value={92} suffix="%" /></span>
+                  <span className="block font-display text-3xl font-extrabold text-[#f2c96d]"><AnimatedNumber value={5} /></span>
                   <span className="mt-1 block text-[10px] font-semibold text-emerald-100/60 uppercase tracking-[0.16em]">{activeTranslations.dashboard.successRate}</span>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <span className="block font-display text-3xl font-extrabold text-[#ef675f]"><AnimatedNumber value={25000} /></span>
+                  <span className="block font-display text-3xl font-extrabold text-[#ef675f]"><AnimatedNumber value={2} /></span>
                   <span className="mt-1 block text-[10px] font-semibold text-emerald-100/60 uppercase tracking-[0.16em]">{activeTranslations.dashboard.targetInTenYears}</span>
                 </div>
               </div>
@@ -1096,7 +1201,7 @@ export default function App() {
               initial={{ opacity: 0, x: 45 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.9, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-              className="relative lg:col-span-6 lg:pl-8"
+              className="hero-showcase relative lg:col-span-6 lg:pl-8"
             >
               <div className="hero-collage mx-auto grid max-w-xl grid-cols-12 grid-rows-[230px_145px_130px] gap-2 rounded-[2rem] border border-white/10 bg-white/[0.06] p-2 shadow-2xl shadow-black/35 sm:grid-rows-[245px_165px_125px]">
                 <div className="group relative col-span-8 row-span-2 overflow-hidden rounded-[1.45rem_0.6rem_0.6rem_0.6rem]">
@@ -1161,7 +1266,7 @@ export default function App() {
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                 className="absolute -left-1 top-16 hidden rounded-2xl border border-white/15 bg-[#f7f3e8] px-4 py-3 text-[#0d2f22] shadow-xl lg:block"
               >
-                <span className="block font-display text-xl font-extrabold">400+</span>
+                <span className="block font-display text-xl font-extrabold">216</span>
                 <span className="text-[8px] font-bold uppercase tracking-[0.14em] text-emerald-900/55">{activeTranslations.dashboard.currentYouth}</span>
               </motion.div>
             </motion.div>
@@ -1202,6 +1307,63 @@ export default function App() {
             </p>
           </div>
 
+        </div>
+      </section>
+
+
+      {/* TALENT JOURNEY — inspired by discovery, mentorship and opportunity platforms */}
+      <section id="journey" className="talent-journey" aria-labelledby="talent-journey-title">
+        <div className="talent-journey__halo talent-journey__halo--one" />
+        <div className="talent-journey__halo talent-journey__halo--two" />
+        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:px-8 lg:py-32">
+          <div className="grid gap-14 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 28 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.35 }}
+              transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+              className="talent-journey__intro"
+            >
+              <span className="talent-journey__eyebrow"><Compass className="h-4 w-4" />{talentJourney.eyebrow}</span>
+              <h2 id="talent-journey-title">{talentJourney.title}</h2>
+              <p>{talentJourney.description}</p>
+              <a href="/join" className="talent-journey__cta">
+                {talentJourney.cta}<ArrowRight className="h-4 w-4" />
+              </a>
+              <div className="talent-journey__portrait">
+                <img src={traditionalDanceImg} alt="CPTB traditional dancers performing" />
+                <div>
+                  <span><Sparkles className="h-3.5 w-3.5" /> CPTB Burundi</span>
+                  <p>{talentJourney.note}</p>
+                </div>
+              </div>
+            </motion.div>
+
+            <div className="talent-journey__steps">
+              {talentJourney.steps.map((step, index) => {
+                const icons = [Compass, UserRoundPlus, BookOpen, Rocket];
+                const StepIcon = icons[index];
+                return (
+                  <motion.article
+                    key={step.number}
+                    initial={{ opacity: 0, x: 30 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.35 }}
+                    transition={{ duration: 0.6, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="talent-journey__step"
+                  >
+                    <div className="talent-journey__step-icon"><StepIcon className="h-5 w-5" /></div>
+                    <div>
+                      <span>{step.number}</span>
+                      <h3>{step.title}</h3>
+                      <p>{step.text}</p>
+                    </div>
+                    <ChevronRight className="talent-journey__arrow h-5 w-5" />
+                  </motion.article>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1299,7 +1461,7 @@ export default function App() {
 
 
       {/* WHY PARTNER WITH US — cinematic text story */}
-      <section id="why-partner" className="partner-story" aria-labelledby="partner-story-title">
+      <section id="partners" className="partner-story" aria-labelledby="partner-story-title">
         <div className="partner-story__grid" />
         <div className="partner-story__beam partner-story__beam--one" />
         <div className="partner-story__beam partner-story__beam--two" />
@@ -1307,7 +1469,28 @@ export default function App() {
         <div className="partner-story__orb partner-story__orb--inner"><span /></div>
         <div className="partner-story__content mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <motion.p initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.7 }} className="partner-story__eyebrow"><Sparkles className="h-4 w-4" /> {partnershipStory.label}</motion.p>
-          <motion.h2 id="partner-story-title" initial={{ opacity: 0, scale: 0.92, filter: "blur(10px)" }} whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.55 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>{partnershipStory.headline}</motion.h2>
+          <motion.h2 id="partner-story-title" initial={{ opacity: 0, scale: 0.92, filter: "blur(10px)" }} whileInView={{ opacity: 1, scale: 1, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.55 }} transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}>{partnersHeading}</motion.h2>
+          <div className="partner-story__partners">
+            {officialPartners.map((partner, index) => {
+              const partnerLogo = partner.href && partner.logoOnlyLink ? (
+                <a href={partner.href} target="_blank" rel="noreferrer" className="partner-story__partner-mark partner-story__partner-logo-link" aria-label="Visit BIC website">
+                  <img src={partner.logo} alt={`${partner.name} logo`} />
+                </a>
+              ) : (
+                <span className="partner-story__partner-mark"><img src={partner.logo} alt={`${partner.name} logo`} /></span>
+              );
+              const partnerContent = <>
+                {partnerLogo}
+                <span><strong>{partner.name}</strong>{partner.fullName && <em>{partner.fullName}</em>}</span>
+              </>;
+              const animation = { initial: { opacity: 0, y: 28 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.7 }, transition: { duration: 0.6, delay: index * 0.12 } };
+              return partner.href && !partner.logoOnlyLink ? (
+                <motion.a key={partner.name} href={partner.href} target="_blank" rel="noreferrer" {...animation} className="partner-story__partner">{partnerContent}</motion.a>
+              ) : (
+                <motion.div key={partner.name} {...animation} className="partner-story__partner partner-story__partner--static">{partnerContent}</motion.div>
+              );
+            })}
+          </div>
           <div className="partner-story__sequence">
             {partnershipStory.steps.map((step, index) => <motion.div key={step} initial={{ opacity: 0, y: 48, rotateX: 35 }} whileInView={{ opacity: 1, y: 0, rotateX: 0 }} viewport={{ once: true, amount: 0.7 }} transition={{ duration: 0.75, delay: index * 0.2, ease: [0.16, 1, 0.3, 1] }} className="partner-story__step"><span>0{index + 1}</span><strong>{step}</strong></motion.div>)}
           </div>
@@ -1339,14 +1522,11 @@ export default function App() {
             </p>
           </motion.div>
 
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mx-auto mt-16 grid max-w-5xl gap-8 sm:grid-cols-2">
             
             {/* Art & Culture Card */}
             <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-pink-50 text-pink-600">
-                <Paintbrush className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
+              <h3 className="rounded-xl bg-pink-100 px-5 py-4 font-display text-lg font-extrabold text-pink-900">
                 {activeTranslations.domains.artCulture.title}
               </h3>
               <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgeArt}</p>
@@ -1357,10 +1537,7 @@ export default function App() {
 
             {/* Education Card */}
             <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-                <GraduationCap className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
+              <h3 className="rounded-xl bg-blue-100 px-5 py-4 font-display text-lg font-extrabold text-blue-900">
                 {activeTranslations.domains.education.title}
               </h3>
               <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgeEducation}</p>
@@ -1369,26 +1546,9 @@ export default function App() {
               </p>
             </div>
 
-            {/* Entrepreneurship Card */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600">
-                <Briefcase className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
-                {activeTranslations.domains.entrepreneurship.title}
-              </h3>
-              <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgeEntrepreneurship}</p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {activeTranslations.domains.entrepreneurship.description}
-              </p>
-            </div>
-
             {/* Innovation Card */}
             <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
-                <Cpu className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
+              <h3 className="rounded-xl bg-emerald-100 px-5 py-4 font-display text-lg font-extrabold text-emerald-900">
                 {activeTranslations.domains.innovation.title}
               </h3>
               <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgeInnovation}</p>
@@ -1399,29 +1559,12 @@ export default function App() {
 
             {/* Sport Card */}
             <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-amber-50 text-amber-600">
-                <Trophy className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
+              <h3 className="rounded-xl bg-amber-100 px-5 py-4 font-display text-lg font-extrabold text-amber-900">
                 {activeTranslations.domains.sport.title}
               </h3>
               <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgeSport}</p>
               <p className="mt-3 text-sm leading-relaxed text-slate-600">
                 {activeTranslations.domains.sport.description}
-              </p>
-            </div>
-
-            {/* Development Card */}
-            <div className="rounded-2xl border border-slate-100 bg-white p-7 shadow-sm transition-all duration-300 hover:shadow-md hover:-translate-y-1">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-purple-600">
-                <Sparkles className="h-6 w-6" />
-              </div>
-              <h3 className="mt-5 font-display text-lg font-bold text-slate-950">
-                {activeTranslations.domains.development.title}
-              </h3>
-              <p className="mt-2.5 text-xs text-slate-500 font-semibold tracking-wider uppercase font-mono">{activeTranslations.domains.badgePersonal}</p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
-                {activeTranslations.domains.development.description}
               </p>
             </div>
 
@@ -1664,7 +1807,7 @@ export default function App() {
               {/* Styled details content footer */}
               <div className="p-4 sm:p-5">
                 <span className="inline-block rounded-full bg-emerald-50 px-2.5 py-0.5 text-[9px] font-extrabold text-emerald-800 uppercase tracking-widest font-mono">
-                  {lightboxImage.category === "festival" ? "Burundi Talent Festival" : lightboxImage.category === "soccer" ? "Soccer Academy" : "Acrobatics Mastery"}
+                  {lightboxImage.category === "festival" ? "Burundi Talent Festival" : lightboxImage.category === "dance" ? "Traditional Dance" : lightboxImage.category === "soccer" ? "Soccer Academy" : "Acrobatics Mastery"}
                 </span>
 
                 <h3 className="mt-2.5 font-display text-lg font-extrabold text-slate-950 leading-tight">
@@ -2029,11 +2172,11 @@ export default function App() {
                   <h4 className="mt-1 font-display text-lg font-bold text-white">{lang === "fr" ? "Explorer nos histoires de terrain" : lang === "ru" ? "Истории с наших площадок" : "Explore our stories from the field"}</h4>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  {(["all", "festival", "soccer", "acrobatics"] as const).map((cat) => {
+                  {(["all", "festival", "dance", "soccer", "acrobatics"] as const).map((cat) => {
                     const label = {
-                      fr: { all: "Tout", festival: "Talents & Art", soccer: "Football", acrobatics: "Acrobaties" },
-                      en: { all: "All", festival: "Talent & Art", soccer: "Football", acrobatics: "Acrobatics" },
-                      ru: { all: "Все", festival: "Таланты", soccer: "Футбол", acrobatics: "Акробатика" }
+                      fr: { all: "Tout", festival: "Talents & Art", dance: "Danse", soccer: "Football", acrobatics: "Acrobaties" },
+                      en: { all: "All", festival: "Talent & Art", dance: "Dance", soccer: "Football", acrobatics: "Acrobatics" },
+                      ru: { all: "Все", festival: "Таланты", dance: "Танец", soccer: "Футбол", acrobatics: "Акробатика" }
                     }[lang][cat];
                     return (
                       <button key={cat} onClick={() => setActiveMediaFilter(cat)} className={`relative overflow-hidden rounded-full px-3.5 py-2 text-[10px] font-bold transition-all ${activeMediaFilter === cat ? "text-[#082218]" : "border border-white/10 text-white/55 hover:bg-white/10 hover:text-white"}`}>
@@ -2090,11 +2233,11 @@ export default function App() {
                 className="lg:col-span-7 min-w-0"
               >
                 <div className="hidden">
-                  {(["all", "festival", "soccer", "acrobatics"] as const).map((cat) => {
+                  {(["all", "festival", "dance", "soccer", "acrobatics"] as const).map((cat) => {
                     const label = {
-                      fr: { all: "Tout", festival: "Talents & Art", soccer: "Football Club", acrobatics: "Acrobaties" },
-                      en: { all: "All Media", festival: "Talents & Art", soccer: "Soccer Club", acrobatics: "Acrobatics" },
-                      ru: { all: "Все медиа", festival: "Таланты и искусство", soccer: "Футбол", acrobatics: "Акробатика" }
+                      fr: { all: "Tout", festival: "Talents & Art", dance: "Danse", soccer: "Football Club", acrobatics: "Acrobaties" },
+                      en: { all: "All Media", festival: "Talents & Art", dance: "Dance", soccer: "Soccer Club", acrobatics: "Acrobatics" },
+                      ru: { all: "Все медиа", festival: "Таланты и искусство", dance: "Танец", soccer: "Футбол", acrobatics: "Акробатика" }
                     }[lang][cat];
 
                     return (
@@ -2167,7 +2310,7 @@ export default function App() {
                           </div>
                           <div className="gallery-tile-caption absolute inset-x-0 bottom-0 translate-y-2 p-4 transition-transform duration-500 group-hover:translate-y-0">
                             <span className="text-[8px] font-extrabold uppercase tracking-[0.18em] text-[#f2c96d]">
-                              {item.category === "festival" ? "Burundi Talent" : item.category === "soccer" ? "Soccer Academy" : "Acrobatics"}
+                              {item.category === "festival" ? "Burundi Talent" : item.category === "dance" ? "Traditional Dance" : item.category === "soccer" ? "Soccer Academy" : "Acrobatics"}
                             </span>
                             <h4 className={`${tileShape === 0 ? "text-base sm:text-xl" : "text-xs"} mt-1 line-clamp-2 font-display font-bold leading-tight text-white`}>
                               {item.translations[lang].title}
@@ -2223,11 +2366,11 @@ export default function App() {
                 
                 {/* Media Filters */}
                 <div className="flex flex-wrap gap-1.5 border-b border-white/10 pb-4">
-                  {(["all", "festival", "soccer", "acrobatics"] as const).map((cat) => {
+                  {(["all", "festival", "dance", "soccer", "acrobatics"] as const).map((cat) => {
                     const label = {
-                      fr: { all: "Tout", festival: "Talents & Art", soccer: "Football Club", acrobatics: "Acrobaties" },
-                      en: { all: "All Media", festival: "Talents & Art", soccer: "Soccer Club", acrobatics: "Acrobatics" },
-                      ru: { all: "Все медиа", festival: "Таланты и искусство", soccer: "Футбол", acrobatics: "Акробатика" }
+                      fr: { all: "Tout", festival: "Talents & Art", dance: "Danse", soccer: "Football Club", acrobatics: "Acrobaties" },
+                      en: { all: "All Media", festival: "Talents & Art", dance: "Dance", soccer: "Soccer Club", acrobatics: "Acrobatics" },
+                      ru: { all: "Все медиа", festival: "Таланты и искусство", dance: "Танец", soccer: "Футбол", acrobatics: "Акробатика" }
                     }[lang][cat];
 
                     return (
@@ -2359,7 +2502,7 @@ export default function App() {
                       >
                         <div className="flex items-center justify-between">
                           <span className="inline-block rounded-full bg-emerald-400/10 px-2.5 py-1 text-[8.5px] font-extrabold text-emerald-300 uppercase tracking-widest font-mono">
-                            {activeSlideItem.category === "festival" ? "Burundi Talent" : activeSlideItem.category === "soccer" ? "Soccer Academy" : "Acrobatics Mastery"}
+                            {activeSlideItem.category === "festival" ? "Burundi Talent" : activeSlideItem.category === "dance" ? "Traditional Dance" : activeSlideItem.category === "soccer" ? "Soccer Academy" : "Acrobatics Mastery"}
                           </span>
                           <span className="text-[10px] text-white/40 font-mono font-bold flex items-center gap-1 group-hover/caption:text-[#f2c96d] transition-colors">
                             <Maximize2 className="h-3 w-3" />
@@ -2434,7 +2577,7 @@ export default function App() {
         <div className="absolute -right-32 top-10 h-96 w-96 rounded-full bg-emerald-200/20 blur-3xl" />
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           
-          <div className="relative max-w-3xl">
+          <motion.div initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.7 }} transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }} className="relative max-w-3xl">
             <span className="text-xs font-extrabold uppercase tracking-widest text-[#ce2029]">
               {activeTranslations.dashboard.title}
             </span>
@@ -2444,10 +2587,10 @@ export default function App() {
             <p className="mt-3 text-sm leading-relaxed text-slate-500">
               {activeTranslations.dashboard.subtitle}
             </p>
-          </div>
+          </motion.div>
 
           {/* Switch tabs to interact with KPIs vs dynamic chart projections */}
-          <div className="relative mt-10 flex justify-start">
+          <motion.div initial={{ opacity: 0, x: -22 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.65, delay: 0.12 }} className="relative mt-10 flex justify-start">
             <div className="inline-flex rounded-full border border-slate-200 bg-white/70 p-1.5 shadow-sm backdrop-blur-sm">
               <button
                 onClick={() => setActiveTab("stats")}
@@ -2470,7 +2613,7 @@ export default function App() {
                 {activeTranslations.dashboard.chartTab}
               </button>
             </div>
-          </div>
+          </motion.div>
 
           {/* Interactive tabs contents */}
           <div className="mt-10">
@@ -2489,22 +2632,23 @@ export default function App() {
                     return (
                       <motion.div
                         key={card.id}
-                        initial={{ opacity: 0, y: 30, scale: 0.95 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        initial={{ opacity: 0, y: 46, scale: 0.92, rotateX: 12 }}
+                        whileInView={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                        viewport={{ once: true, amount: 0.35 }}
                         exit={{ opacity: 0, y: -20, scale: 0.95 }}
                         transition={{
                           type: "spring",
-                          stiffness: 90,
-                          damping: 14,
-                          delay: idx * 0.08
+                          stiffness: 95,
+                          damping: 15,
+                          delay: idx * 0.14
                         }}
-                        className="rounded-[1.75rem] border border-white bg-white/80 p-7 shadow-sm backdrop-blur-sm transition-all flex flex-col items-start gap-5 group hover:-translate-y-1 hover:shadow-xl"
+                        className="impact-score-card rounded-[1.75rem] border border-white bg-white/80 p-7 shadow-sm backdrop-blur-sm transition-all flex flex-col items-start gap-5 group hover:-translate-y-1 hover:shadow-xl"
                       >
                         <div className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${card.bg} ${card.text} transition-all duration-300 group-hover:scale-110`}>
                           <IconComponent className="h-6 w-6" />
                         </div>
                         <div>
-                          <span className="block font-display text-4xl font-extrabold text-slate-900 tracking-tight">{card.value}</span>
+                          <span className="block font-display text-4xl font-extrabold text-slate-900 tracking-tight"><AnimatedNumber value={Number(card.value)} /></span>
                           <span className="block text-xs font-semibold text-slate-600 mt-0.5">{card.label}</span>
                           <span className="block text-[11px] text-slate-400 leading-tight mt-0.5">{card.desc}</span>
                         </div>
@@ -2574,14 +2718,14 @@ export default function App() {
           </div>
 
           {/* Social Impact statement block */}
-          <div className="mt-12 rounded-[2rem] bg-gradient-to-tr from-slate-950 via-slate-900 to-emerald-950 p-8 text-white shadow-xl">
+          <motion.div initial={{ opacity: 0, y: 32, scale: .98 }} whileInView={{ opacity: 1, y: 0, scale: 1 }} viewport={{ once: true, amount: .45 }} transition={{ duration: .75, ease: [0.16, 1, 0.3, 1] }} className="impact-statement mt-12 rounded-[2rem] bg-gradient-to-tr from-slate-950 via-slate-900 to-emerald-950 p-8 text-white shadow-xl">
             <h3 className="font-display text-xl font-bold tracking-tight text-white border-l-4 border-emerald-500 pl-4">
               {activeTranslations.dashboard.impactTitle}
             </h3>
             <p className="mt-4 text-sm leading-relaxed text-slate-350 max-w-4xl text-slate-200">
               {activeTranslations.dashboard.impactDescription}
             </p>
-          </div>
+          </motion.div>
 
         </div>
       </section>
@@ -2873,7 +3017,6 @@ export default function App() {
                     <option value="General">{activeTranslations.contact.subjects.general}</option>
                     <option value="Arts">{activeTranslations.contact.subjects.artCulture}</option>
                     <option value="Education">{activeTranslations.contact.subjects.education}</option>
-                    <option value="Entrepreneurship">{activeTranslations.contact.subjects.entrepreneurship}</option>
                     <option value="Tech">{activeTranslations.contact.subjects.innovation}</option>
                     <option value="Sports">{activeTranslations.contact.subjects.sport}</option>
                     <option value="Join">{activeTranslations.contact.subjects.joinUs}</option>
@@ -2909,10 +3052,10 @@ export default function App() {
             </div>
 
             {/* Right Column: Contact details and support banking copy coordinates */}
-            <div className="mx-auto grid w-full max-w-5xl gap-8 lg:col-span-12 lg:grid-cols-5 lg:items-start">
+            <div className="mx-auto grid w-full max-w-3xl gap-8 lg:col-span-12 lg:items-start">
               
               {/* Phone & Mail cards */}
-              <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+              <div className="space-y-5 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                 <div className="border-b border-slate-100 pb-4">
                   <span className="text-[10px] font-extrabold uppercase tracking-[0.18em] text-emerald-700">
                     {lang === "fr" ? "Contact direct" : lang === "ru" ? "Прямой контакт" : "Direct contact"}
@@ -2933,6 +3076,9 @@ export default function App() {
                     <a href="tel:+25766622622" className="block text-base font-bold text-slate-900 hover:text-emerald-700 transition-colors">
                       +257 66 622 622
                     </a>
+                    <a href="https://wa.me/79013456101" target="_blank" rel="noreferrer" className="mt-0.5 block text-sm font-semibold text-slate-600 hover:text-emerald-700 transition-colors">
+                      WhatsApp: +7 901 345 61 01
+                    </a>
                   </div>
                 </div>
 
@@ -2944,16 +3090,22 @@ export default function App() {
                     <span className="block text-[10px] uppercase font-bold text-slate-400 font-mono tracking-wider">
                       {activeTranslations.contact.info.email}
                     </span>
-                    <a href="mailto:cptbburundi@gmail.com" className="block text-base font-bold text-slate-900 hover:text-[#ce2029] transition-colors">
-                      cptbburundi@gmail.com
+                    <a href="mailto:cptb@gmail.com" className="block text-base font-bold text-slate-900 hover:text-[#ce2029] transition-colors">
+                      cptb@gmail.com
                     </a>
                   </div>
                 </div>
 
+                <div className="border-t border-slate-100 pt-4 text-xs leading-5 text-slate-500">
+                  <strong className="block text-slate-800">NIMUBONA Emmanuel — Coordinateur</strong>
+                  Excellence House, 3e étage, bureau 3.03, Bujumbura, Burundi
+                  <span className="mt-1 block font-mono text-[10px]">NIF 4002959502 · RC 0065476/25</span>
+                </div>
+
               </div>
 
-              {/* Support details / Bank Routing Panel with neat instant copy handlers */}
-              <div className="space-y-5 rounded-3xl border border-emerald-200 bg-[#edf7f1] p-6 text-xs shadow-lg shadow-emerald-950/5 lg:col-span-3">
+              {/* Banking details are withheld until confirmed in the official CPTB source. */}
+              <div className="hidden">
                 
                 <div className="flex items-start gap-4">
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-800 text-white">
@@ -3099,7 +3251,7 @@ export default function App() {
                     CPTB BURUNDI
                   </span>
                   <span className="block text-[11px] text-white font-semibold">
-                    Centre pour les Talents en Burundi
+                    Centre de Promotion des Talents du Burundi
                   </span>
                 </div>
               </div>
@@ -3173,10 +3325,10 @@ export default function App() {
               </h4>
               <p className="mt-4 text-xs leading-relaxed text-slate-400">
                 +257 66 622 622 <br />
-                cptbburundi@gmail.com
+                cptb@gmail.com
               </p>
               <div className="mt-4 text-[10px] font-mono leading-relaxed text-slate-500">
-                Colline CPTB, Bujumbura, Burundi
+                Excellence House, 3e étage, bureau 3.03, Bujumbura, Burundi
               </div>
             </div>
 

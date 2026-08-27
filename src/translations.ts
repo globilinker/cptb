@@ -205,8 +205,8 @@ export interface TranslationSchema {
 export const translations: Record<Language, TranslationSchema> = {
   fr: {
     meta: {
-      title: "CPTB - Centre pour les Talents en Burundi",
-      description: "Développer les jeunes talents du Burundi - Éducation, Technologie, Entrepreneuriat, Art & Sport"
+      title: "CPTB - Centre de Promotion des Talents du Burundi",
+      description: "Identifier, former et accompagner les jeunes talents burundais de 6 à 30 ans dans l’art, l’éducation, la technologie et le sport."
     },
     navigation: {
       brand: "CPTB",
@@ -222,7 +222,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       title: "Du Potentiel à l'Impact",
-      subtitle: "Nous identifions les talents de la jeunesse burundaise et les transformons en compétences, en confiance et en opportunités durables.",
+      subtitle: "Nous identifions les jeunes talents burundais de 6 à 30 ans et les accompagnons vers l’épanouissement professionnel et personnel par des programmes structurés.",
       cta: "Rejoindre le Mouvement",
       badge: "Révéler • Former • Propulser",
       hubTitle: "APERÇU DE L'ACTIVITÉ",
@@ -233,23 +233,23 @@ export const translations: Record<Language, TranslationSchema> = {
       optimalState: "Optimal",
       philosophyTag: "PHILOSOPHIE",
       philosophyTitle: "Là où le Talent Devient une Force",
-      philosophyDesc: "Éducation, sport, culture, technologie et entrepreneuriat réunis pour ouvrir de nouvelles voies à la jeunesse."
+      philosophyDesc: "Art et culture, éducation, innovation technologique et sport réunis pour construire des parcours durables."
     },
     mission: {
       title: "Notre Mission",
-      content: "Identifier, cultiver et valoriser les talents exceptionnels des jeunes burundais en fournissant une plateforme d'apprentissage intégrée qui combine l'éducation académique, l'innovation technologique, l'entrepreneuriat, l'art et la culture, ainsi que l'excellence sportive."
+      content: "Identifier les jeunes talents âgés de 6 à 30 ans et les accompagner, à travers des programmes structurés en art, culture, éducation, innovation technologique et sport, vers l’épanouissement professionnel et personnel."
     },
     vision: {
       title: "Notre Vision",
-      content: "Être le catalyseur incontournable du développement des talents jeunes au Burundi, créant une génération de leaders visionnaires, d'innovateurs responsables et d'artisans du changement social qui font rayonner notre nation sur la scène mondiale."
+      content: "Faire du CPTB un centre d’excellence et de référence régionale et internationale dans la promotion des talents, du leadership et de l’innovation, en formant une génération de jeunes compétents, visionnaires et engagés."
     },
     about: {
       title: "À Propos de Nous",
       heading: "Qui Sommes-Nous ?",
-      intro: "Le Centre pour les Talents en Burundi (CPTB) is une institution avant-gardiste dédiée à l'identification, au développement et à la promotion des potentialités exceptionnelles logées en chaque jeune du Burundi.",
-      para1: "Fondée sur la conviction profonde que chaque jeune possède un potentiel unique, créateur et transformateur, notre structure s'active quotidiennement pour bâtir un écosystème inclusif, dynamique et inspirant où chaque talent trouve son tuteur de croissance.",
-      para2: "À travers six axes fondamentaux — Art et Culture, Éducation moderne, Entrepreneuriat pragmatique, Innovation technologique, Sport d'excellence, et Épanouissement personnel — nous mettons en œuvre des parcours holistiques à fort impact sociétal.",
-      para3: "Nous croyons fermement que l'excellence durable n'est pas le fruit du hasard, mais la convergence idéale de la passion authentique, d'un mentorat rigoureux, de ressources adaptées et d'une communauté de pairs qui s'élèvent mutuellement.",
+      intro: "Le Centre de Promotion des Talents du Burundi (CPTB) est une organisation locale dédiée à l’identification, la formation et l’accompagnement des jeunes talents burundais.",
+      para1: "Nous intervenons à Bujumbura et dans les provinces du Burundi auprès des jeunes de 6 à 30 ans, en collaboration avec les communautés, les écoles, les familles et les associations locales.",
+      para2: "Nos quatre domaines principaux sont l’art et la culture, l’éducation, l’innovation technologique et le sport.",
+      para3: "Nos actions reposent sur l’excellence, l’inclusion, la transparence, la pérennité et la collaboration.",
       ecosystemTitle: "Points Forts de l'Écosystème CPTB",
       ecosystemSubtitle: "Nos piliers structurels en un coup d'œil",
       pillarLabel: "Pilier",
@@ -263,26 +263,26 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     domains: {
       title: "Nos Axes d’Excellence",
-      subtitle: "Un spectre d'apprentissage transdisciplinaire structuré pour révéler les génies créatifs et pragmatiques.",
+      subtitle: "Quatre domaines structurés pour identifier, former et accompagner les jeunes talents burundais.",
       artCulture: {
         title: "Art & Culture",
-        description: "Promouvoir la richesse expressive et l'héritage culturel burundais à travers les arts plastiques, la musique traditionnelle et contemporaine, et l'écriture créative."
+        description: "Promouvoir les arts visuels, la musique, la danse traditionnelle et moderne, le théâtre, la gymnastique et la comédie, tout en valorisant la culture burundaise."
       },
       education: {
-        title: "Éducation Novatrice",
-        description: "Enrichir le parcours académique par les compétences du XXIe siècle : pensée critique, communication interculturelle, et résolution de problèmes complexes."
+        title: "Éducation",
+        description: "Compléter la formation scolaire par l’éducation artistique et sportive ainsi que par des compétences pratiques et culturelles essentielles pour l’avenir."
       },
       entrepreneurship: {
         title: "Entrepreneuriat",
         description: "Mentorer les esprits audacieux dans la modélisation, le lancement et la viabilisation de startups éthiques ayant une utilité sociale forte au Burundi."
       },
       innovation: {
-        title: "Tech & Innovation",
-        description: "Initier au codage, à l'électronique embarquée, et aux fondamentaux de l'intelligence artificielle pour concevoir des réponses adaptées à nos défis communautaires."
+        title: "Innovation technologique",
+        description: "Utiliser les nouvelles technologies pour promouvoir et numériser les œuvres artistiques et faciliter l’accès aux plateformes et outils modernes de création."
       },
       sport: {
-        title: "Sport & Discipline",
-        description: "Encadrer le développement athlétique, l'esprit d'équipe, la résilience mentale et la discipline physique à travers des compétitions organisées et suivies."
+        title: "Sport",
+        description: "Développer le football et le basketball comme outils d’épanouissement, d’inclusion sociale, de discipline et de construction de projets de vie."
       },
       development: {
         title: "Développement Personnel",
@@ -322,38 +322,38 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     dashboard: {
       title: "Tableau d'Impact",
-      subtitle: "La traduction chiffrée de notre engagement quotidien, et nos horizons pour la décennie à venir.",
-      currentYouth: "Jeunes Formés",
-      currentYouthDesc: "Accompagnés activement à ce jour",
-      targetInTenYears: "Horizon 10 Ans",
-      targetInTenYearsDesc: "Talents propulsés visés d'ici 2034",
-      successRate: "Taux de Réussite",
-      successRateDesc: "Insertion académique ou entrepreneuriale",
+      subtitle: "Les résultats documentés après une année d’activité sur le terrain.",
+      currentYouth: "Jeunes accompagnés",
+      currentYouthDesc: "36 en art et 178 dans les académies sportives",
+      targetInTenYears: "Jeunes sur scène",
+      targetInTenYearsDesc: "Lors de l’événement culturel du 15 août 2025",
+      successRate: "Académies actives",
+      successRateDesc: "4 de football et 1 de basketball",
       partnershipsActive: "Alliances Actives",
       partnershipsActiveDesc: "Entreprises, parrains et institutions partenaires",
-      programsOffered: "Programmes Actifs",
-      programsOfferedDesc: "Ateliers créés et dispensés annuellement",
+      programsOffered: "Provinces couvertes",
+      programsOfferedDesc: "Implantation documentée dans deux provinces",
       yearsExperience: "Années d'Expérience",
       yearsExperienceDesc: "Au service du potentiel de la jeunesse",
       impactTitle: "Notre Impact Social",
-      impactDescription: "Grâce à notre approche axée sur le développement holistique et le mentorat individuel, nous transformons des vocations timides en projets d'avenir viables. Nos diplômés créent de la valeur locale, animent des espaces artistiques et s'imposent comme de brillants résolveurs de problèmes.",
+      impactDescription: "Le CPTB a accompagné 216 jeunes, impliqué 265 parents et organisé un événement réunissant 98 artistes devant plus de 1 000 spectateurs.",
       statsTab: "Indicateurs clés",
       chartTab: "Visualisation de croissance",
-      growthProjection: "Projections cumulées de bénéficiaires directs",
-      growthProjectionDesc: "Un plan décennal stratégique en accord avec les objectifs d'impact du développement humain du Burundi.",
+      growthProjection: "Portée documentée des activités",
+      growthProjectionDesc: "Données tirées de la fiche officielle de présentation du CPTB.",
       youthLabel: "Jeunes",
       projections: {
-        p2026: "Actuel (400)",
-        p2028: "Phase I (2.5K)",
-        p2030: "Phase II (8K)",
-        p2032: "Phase III (16K)",
-        p2034: "Objectif (25K)"
+        p2026: "Talents artistiques formés (36)",
+        p2028: "Artistes sur scène (98)",
+        p2030: "Jeunes en académies sportives (178)",
+        p2032: "Total accompagné (216)",
+        p2034: "Parents impliqués (265)"
       }
     },
     contact: {
       title: "Formulaire de Contact",
       heading: "Entrons en Relation !",
-      description: "Vous souhaitez inscrire un jeune talent, devenir mentor volontaire, proposer un partenariat d'entreprise, ou faire un don ? Écrivez-nous !",
+      description: "Pour inscrire un jeune talent, visiter nos cinq académies ou proposer un partenariat formel, contactez l’équipe du CPTB.",
       form: {
         name: "Nom complet",
         email: "Adresse e-mail",
@@ -395,16 +395,16 @@ export const translations: Record<Language, TranslationSchema> = {
       quickLinks: "Accès Rapide",
       followUs: "Suivez notre actualité",
       contactUs: "Nous trouver",
-      copyright: "© 2026 Centre pour les Talents au Burundi. Tous droits réservés.",
+      copyright: "© 2026 Centre de Promotion des Talents du Burundi. Tous droits réservés.",
       legalNotices: "Mentions Légales",
       privacyPolicy: "Politique de Confidentialité",
-      address: "Colline CPTB, Bujumbura, Burundi"
+      address: "Excellence House, 3e étage, bureau 3.03, Bujumbura, Burundi"
     }
   },
   en: {
     meta: {
-      title: "CPTB - Burundi Talent Development Center",
-      description: "Nurturing young talents in Burundi - Education, Technology, Entrepreneurship, Art & Sports"
+      title: "CPTB - Burundi Talent Promotion Center",
+      description: "Identifying, training and supporting Burundian talent aged 6 to 30 through arts, education, technology and sport."
     },
     navigation: {
       brand: "CPTB",
@@ -420,7 +420,7 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     hero: {
       title: "From Potential to Lasting Impact",
-      subtitle: "We identify the talent of Burundian youth and turn it into practical skills, confidence, and pathways to lasting opportunity.",
+      subtitle: "We identify Burundian talent aged 6 to 30 and support each young person toward professional and personal fulfilment through structured programs.",
       cta: "Join the Movement",
       badge: "Discover • Develop • Elevate",
       hubTitle: "CPTB HUB INSIGHT",
@@ -431,23 +431,23 @@ export const translations: Record<Language, TranslationSchema> = {
       optimalState: "Optimal",
       philosophyTag: "PHILOSOPHY",
       philosophyTitle: "Where Talent Becomes a Force",
-      philosophyDesc: "Education, sport, culture, technology, and entrepreneurship working together to create new pathways for young people."
+      philosophyDesc: "Arts and culture, education, technology innovation and sport working together to build lasting pathways."
     },
     mission: {
       title: "Our Mission",
-      content: "Identify, nurture, and showcase the exceptional talents of Burundian youth by providing an integrated learning platform combining academic enrichment, tech innovation, entrepreneurship, arts, and athletic excellence."
+      content: "Identify young talent aged 6 to 30 and support them through structured programs in arts, culture, education, technology innovation and sport toward professional and personal fulfilment."
     },
     vision: {
       title: "Our Vision",
-      content: "To be the ultimate catalyst for youth talent cultivation in Burundi, shaping a resilient generation of visionary leaders, ethical innovators, and social changemakers who shine on the global stage."
+      content: "To make CPTB a regional and international center of excellence for talent promotion, leadership and innovation, developing skilled, visionary and committed young people."
     },
     about: {
       title: "About CPTB",
       heading: "Who Are We?",
-      intro: "The Burundi Talent Development Center (CPTB) is a forward-thinking institution dedicated to detecting, mentoring, and promoting premium skills in children and young adults.",
-      para1: "Built on the steadfast conviction that every teenager harbors unique transformative seed, our team works around the clock to organize an inclusive, vibrant ecosystem of growth and creative security.",
-      para2: "Across six strategic pillars — Art & Culture, Modern Education, Hands-on Entrepreneurship, Technology Innovation, Premium Sports, and Personal Growth — we run deep, long-term personal pathways.",
-      para3: "True craftsmanship in human capital arises when passion meets structural mentorship, adequate equipment, and a network of progressive peers driving each other further.",
+      intro: "The Burundi Talent Promotion Center (CPTB) is a local organization dedicated to identifying, training and supporting young Burundian talent.",
+      para1: "We work in Bujumbura and across Burundi with young people aged 6 to 30, alongside communities, schools, families and local associations.",
+      para2: "Our four principal fields are arts and culture, education, technology innovation and sport.",
+      para3: "Our work is guided by excellence, inclusion, transparency, sustainability and collaboration.",
       ecosystemTitle: "CPTB Ecosystem Highlights",
       ecosystemSubtitle: "Our structural pillars at a glance",
       pillarLabel: "Pillar",
@@ -461,26 +461,26 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     domains: {
       title: "Our Fields of Focus",
-      subtitle: "A multi-disciplinary curriculum designed to empower critical thinkers, creators, and doers.",
+      subtitle: "Four structured fields for identifying, training and supporting young Burundian talent.",
       artCulture: {
         title: "Art & Culture",
-        description: "Celebrate the expressive depth and cultural treasures of Burundi through visual arts, live musical storytelling, and poetry."
+        description: "Promote visual arts, music, traditional and modern dance, theatre, gymnastics and comedy while celebrating Burundian culture."
       },
       education: {
-        title: "Modern Education",
-        description: "Equip young learners with 21st-century essential competencies: scientific thinking, cross-cultural speech, and dynamic peer work."
+        title: "Education",
+        description: "Complement formal schooling with artistic and sports education plus practical and cultural skills that matter for the future."
       },
       entrepreneurship: {
         title: "Entrepreneurship",
         description: "Coaching bold hearts to design, launch, and operate sustainable local businesses addressing crucial societal challenges."
       },
       innovation: {
-        title: "Tech & Innovation",
-        description: "Dive into algorithm design, digital electronics, and AI fundamentals to prototype tangible solutions for neighborhood needs."
+        title: "Technology Innovation",
+        description: "Use new technology to promote and digitize creative work, giving young talent access to digital platforms and modern creation tools."
       },
       sport: {
-        title: "Sports & Focus",
-        description: "Develop athletic ability, tactical awareness, strong character, and physical health through professional-grade athletic training."
+        title: "Sports",
+        description: "Develop football and basketball as tools for fulfilment, social inclusion, discipline and the construction of positive life plans."
       },
       development: {
         title: "Personal Growth",
@@ -520,38 +520,38 @@ export const translations: Record<Language, TranslationSchema> = {
     },
     dashboard: {
       title: "Our Impact Scorecard",
-      subtitle: "Empirical proof of our hard work and strategic objectives plotted for the decade ahead.",
-      currentYouth: "Active Mentees",
-      currentYouthDesc: "Nurtured and trained since inception",
-      targetInTenYears: "10-Year Horizon",
-      targetInTenYearsDesc: "Accumulated direct graduates targeted by 2034",
-      successRate: "Placement Rate",
-      successRateDesc: "Mentees placed in higher studies or launching startups",
+      subtitle: "Documented results after one year of activity in the field.",
+      currentYouth: "Youth supported",
+      currentYouthDesc: "36 in arts and 178 in sports academies",
+      targetInTenYears: "Youth on stage",
+      targetInTenYearsDesc: "At the major cultural event on 15 August 2025",
+      successRate: "Active academies",
+      successRateDesc: "4 football academies and 1 basketball academy",
       partnershipsActive: "Key Partnerships",
       partnershipsActiveDesc: "Corporate networks and supportive institutional boards",
-      programsOffered: "Active Curriculums",
-      programsOfferedDesc: "In-house courses run by dedicated senior leaders",
+      programsOffered: "Provinces covered",
+      programsOfferedDesc: "Documented operations across two provinces",
       yearsExperience: "Years Active",
       yearsExperienceDesc: "Fostering excellence on the Burundian ground",
       impactTitle: "Sustained Social Change",
-      impactDescription: "By shifting learning from repetitive books to high-agency projects and personal mentoring, we unlock unprecedented drive. Our Alumni setup creative offices, consult globally, and run micro-ventures employing neighboring families.",
+      impactDescription: "CPTB has supported 216 young people, involved 265 parents and organized a major event featuring 98 artists before more than 1,000 spectators.",
       statsTab: "Performance KPIs",
       chartTab: "Growth Projection",
-      growthProjection: "Direct active beneficiaries projection",
-      growthProjectionDesc: "A 10-year strategic growth forecast aligned with Burundi's human development targets.",
+      growthProjection: "Documented program reach",
+      growthProjectionDesc: "Figures taken from CPTB’s official organizational presentation.",
       youthLabel: "Youth",
       projections: {
-        p2026: "Current (400)",
-        p2028: "Phase I (2.5K)",
-        p2030: "Phase II (8K)",
-        p2032: "Phase III (16K)",
-        p2034: "Target (25K)"
+        p2026: "Arts participants trained (36)",
+        p2028: "Artists on stage (98)",
+        p2030: "Youth in sports academies (178)",
+        p2032: "Total youth supported (216)",
+        p2034: "Parents involved (265)"
       }
     },
     contact: {
       title: "Get in Touch",
       heading: "We'd Love to Connect !",
-      description: "Want to register a child, apply for a voluntary mentorship role, pitch a corporate collaboration, or invest in our infrastructure? Send your message instantly.",
+      description: "To register young talent, visit one of our five academies or propose a formal partnership, contact the CPTB team.",
       form: {
         name: "Full name",
         email: "E-mail address",
@@ -593,10 +593,10 @@ export const translations: Record<Language, TranslationSchema> = {
       quickLinks: "Quick Navigation",
       followUs: "Follow our social channels",
       contactUs: "Where to find us",
-      copyright: "© 2026 Burundi Talent Development Center (CPTB). All rights reserved.",
+      copyright: "© 2026 Burundi Talent Promotion Center (CPTB). All rights reserved.",
       legalNotices: "Legal Notices",
       privacyPolicy: "Privacy Policy",
-      address: "CPTB Hill, Bujumbura, Burundi"
+      address: "Excellence House, 3rd floor, office 3.03, Bujumbura, Burundi"
     }
   },
   ru: {
@@ -677,7 +677,7 @@ export const translations: Record<Language, TranslationSchema> = {
         description: "Основы программирования, робототехники и искусственного интеллекта для сборки реальных систем, решающих локальные задачи."
       },
       sport: {
-        title: "Спорт и Дисциплина",
+        title: "Спорт",
         description: "Развитие физической силы, командного инстинкта, настойчивости и преодоления трудностей в регулярных тренировках."
       },
       development: {
@@ -798,6 +798,65 @@ export const translations: Record<Language, TranslationSchema> = {
     }
   }
 };
+
+// Official Russian copy aligned with the CPTB organizational presentation.
+Object.assign(translations.ru.meta, {
+  title: "CPTB — Центр продвижения талантов Бурунди",
+  description: "Выявление, обучение и поддержка молодых талантов Бурунди в возрасте от 6 до 30 лет в искусстве, образовании, технологиях и спорте."
+});
+Object.assign(translations.ru.hero, {
+  subtitle: "Мы выявляем молодые таланты Бурунди в возрасте от 6 до 30 лет и сопровождаем их профессиональное и личностное развитие через структурированные программы.",
+  philosophyDesc: "Искусство и культура, образование, технологические инновации и спорт объединены для создания устойчивых возможностей."
+});
+translations.ru.mission.content = "Выявлять таланты молодых людей от 6 до 30 лет и сопровождать их профессиональное и личностное развитие через структурированные программы в искусстве, культуре, образовании, технологиях и спорте.";
+translations.ru.vision.content = "Сделать CPTB региональным и международным центром передового опыта в продвижении талантов, лидерства и инноваций, формируя компетентное, дальновидное и ответственное молодое поколение.";
+Object.assign(translations.ru.about, {
+  intro: "Центр продвижения талантов Бурунди (CPTB) — местная организация, занимающаяся выявлением, обучением и сопровождением молодых талантов.",
+  para1: "Мы работаем в Бужумбуре и провинциях Бурунди с молодежью от 6 до 30 лет совместно с сообществами, школами, семьями и местными ассоциациями.",
+  para2: "Наши четыре основных направления: искусство и культура, образование, технологические инновации и спорт.",
+  para3: "Наша работа основана на совершенстве, инклюзивности, прозрачности, устойчивости и сотрудничестве."
+});
+Object.assign(translations.ru.domains, {
+  subtitle: "Четыре структурированных направления для выявления, обучения и поддержки молодых талантов Бурунди."
+});
+Object.assign(translations.ru.domains.artCulture, {
+  description: "Развитие изобразительного искусства, музыки, традиционного и современного танца, театра, гимнастики и комедии с сохранением культуры Бурунди."
+});
+Object.assign(translations.ru.domains.education, {
+  title: "Образование",
+  description: "Дополнение школьного обучения художественным и спортивным образованием, практическими и культурными навыками, важными для будущего."
+});
+Object.assign(translations.ru.domains.innovation, {
+  title: "Технологические инновации",
+  description: "Использование новых технологий для продвижения и оцифровки творческих работ, доступа к цифровым платформам и современным инструментам."
+});
+Object.assign(translations.ru.domains.sport, {
+  description: "Развитие футбола и баскетбола как инструментов самореализации, социальной интеграции, дисциплины и построения жизненных планов."
+});
+Object.assign(translations.ru.dashboard, {
+  subtitle: "Документированные результаты после одного года работы.",
+  currentYouth: "Молодых людей охвачено",
+  currentYouthDesc: "36 в искусстве и 178 в спортивных академиях",
+  targetInTenYears: "Участников на сцене",
+  targetInTenYearsDesc: "На культурном событии 15 августа 2025 года",
+  successRate: "Действующих академий",
+  successRateDesc: "4 футбольные и 1 баскетбольная академия",
+  programsOffered: "Охвачено провинций",
+  programsOfferedDesc: "Документированная работа в двух провинциях",
+  impactDescription: "CPTB поддержал 216 молодых людей, вовлек 265 родителей и организовал мероприятие с участием 98 артистов перед аудиторией более 1 000 зрителей.",
+  growthProjection: "Документированный охват программ",
+  growthProjectionDesc: "Данные из официальной презентации CPTB."
+});
+Object.assign(translations.ru.dashboard.projections, {
+  p2026: "Обучено в искусстве (36)",
+  p2028: "Артистов на сцене (98)",
+  p2030: "В спортивных академиях (178)",
+  p2032: "Всего охвачено (216)",
+  p2034: "Вовлечено родителей (265)"
+});
+translations.ru.contact.description = "Чтобы зарегистрировать молодого таланта, посетить одну из пяти академий или предложить официальное партнерство, свяжитесь с командой CPTB.";
+translations.ru.footer.copyright = "© 2026 Центр продвижения талантов Бурунди (CPTB). Все права защищены.";
+translations.ru.footer.address = "Excellence House, 3-й этаж, офис 3.03, Бужумбура, Бурунди";
 
 export const articlesList: Record<Language, ArticleItem[]> = {
   fr: [
