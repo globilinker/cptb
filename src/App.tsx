@@ -69,6 +69,7 @@ import globilinkerLogo from "./assets/partners/globilinker-logo.jpeg";
 import ealcLogo from "./assets/partners/ealc.jpeg";
 import kodLogo from "./assets/partners/kod.jpeg";
 import bicLogo from "./assets/partners/bic.png";
+import agicoLogo from "./assets/partners/agico.jpeg";
 
 const talentFestivalCeremony = whatsApp181238;
 const acrobaticsPyramid = whatsApp181327;
@@ -639,7 +640,8 @@ export default function App() {
     { name: "GlobiLinker", logo: globilinkerLogo, href: "https://globilinker.cptb.bi/" },
     { name: "EALC", fullName: "East African Language Center · EALC International", logo: ealcLogo, href: "https://ealc.cptb.bi/" },
     { name: "KOD", fullName: "The Key of Development Universe · Building Tomorrow Through Innovation", logo: kodLogo },
-    { name: "BIC", fullName: "Business Insurance & Reinsurance Company", logo: bicLogo, href: "https://www.bic.bi/", logoOnlyLink: true }
+    { name: "BIC", fullName: "Business Insurance & Reinsurance Company", logo: bicLogo, href: "https://www.bic.bi/", logoOnlyLink: true },
+    { name: "AGICO", fullName: "AGICO Assurance", logo: agicoLogo }
   ];
 
   const partnersHeading = lang === "fr" ? "Nos partenaires" : lang === "ru" ? "Наши партнёры" : "Our Partners";
